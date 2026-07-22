@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Job Search Assistant</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Job Search Assistant</h1>
+    <p class="sub">Upload your resume, tell it what role you want, and it finds matching postings. Nothing is tailored, sent, or applied to automatically — you stay in control of every step.</p>
+  </header>
+
+  <main>
+    <section id="setup-panel" class="card">
+      <h2>1. Start a search</h2>
+
+      <div class="field">
+        <label for="profile-name">Your name</label>
+        <input type="text" id="profile-name" placeholder="e.g. jane — your data goes in its own Excel file, never shared with anyone else's" value="default" />
+        <div id="workbook-path-hint" class="hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="resume-file">Resume (.docx) — upload...</label>
+        <input type="file" id="resume-file" accept=".docx" />
+      </div>
+
+      <div class="field">
+        <label for="resume-path">...or point to one that already exists on this machine</label>
+        <div class="row">
+          <input type="text" id="resume-path" placeholder="e.g. D:\claude\resumes\Resume.docx" />
+          <button id="use-resume-path-btn" class="small-btn">Use this file</button>
+        </div>
+        <div id="resume-status" class="hint"></div>
+      </div>
+
+      <div class="field">
+        <label for="role-query">Target role</label>
+        <input type="text" id="role-query" placeholder="e.g. Senior Data Engineer, Registered Nurse ICU, Digital Marketing Manager" />
+      </div>
+
+      <div class="field">
+        <label for="keywords">Extra keywords (optional, comma-separated)</label>
+        <input type="text" id="keywords" placeholder="e.g. Snowflake, Python, remote" />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="location">Location (optional)</label>
+          <input type="text" id="location" placeholder="e.g. Austin TX, remote, nationwide" />
+        </div>
+        <div class="field">
+          <label for="recency">Posted within</label>
+          <select id="recency">
+            <option value="24">Last 24 hours</option>
+            <option value="48">Last 48 hours</option>
+            <option value="72" selected>Last 3 days</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="start-search-btn">Queue search</button>
+      <div id="search-queue-status" class="hint"></div>
+    </section>
+
+    <section id="requests-panel" class="card">
+      <h2>2. Search requests</h2>
+      <div id="requests-list" class="list"></div>
+    </section>
+
+    <section id="jobs-panel" class="card">
+      <h2>3. Matching jobs</h2>
+      <div id="jobs-empty" class="hint">Select a completed search request above to see its jobs.</div>
+      <table id="jobs-table" class="hidden">
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Source</th>
+            <th>Location</th>
+            <th>Apply</th>
+            <th>Tailor</th>
+          </tr>
+        </thead>
+        <tbody id="jobs-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="tailor-modal" class="modal hidden">
+    <div class="modal-content modal-content-wide">
+      <button class="modal-close" id="tailor-modal-close">&times;</button>
+      <h3 id="tailor-modal-title">Tailor resume</h3>
+      <div id="tailor-modal-body">
+        <div id="tailor-modal-scores" class="hint"></div>
+        <div id="tailor-modal-status" class="hint"></div>
+        <div id="tailor-modal-controls" class="row suggestions-controls hidden">
+          <label class="select-all-row"><input type="checkbox" id="select-all-suggestions" /> Select all</label>
+          <button id="apply-suggestions-btn" class="small-btn">Apply Selected &amp; Re-Score</button>
+        </div>
+        <div id="suggestions-groups"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

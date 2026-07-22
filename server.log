@@ -1,0 +1,19 @@
+INFO:     Started server process [25540]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54712 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54712 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56015 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56015 - "GET /api/workbook-path?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56015 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54712 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54712 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60777 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60777 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61049 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61049 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58853 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58853 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58853 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58853 - "GET /api/search-requests?profile=default HTTP/1.1" 200 OK
